@@ -346,6 +346,100 @@
     }
     #toast.show { opacity: 1; }
 
+    /* ===== FORENSIC BLACK-BOX / CAJA NEGRA REPORT CARD ===== */
+    #fdr-card {
+      position: absolute;
+      top: calc(max(6px, env(safe-area-inset-top)) + 50px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(310px, calc(100vw - 16px));
+      background: rgba(11, 15, 26, 0.96);
+      border: 2px solid #fb923c;
+      box-shadow: 0 0 0 2px #000, 0 6px 0 rgba(0, 0, 0, 0.55);
+      padding: 8px;
+      z-index: 28;
+      display: none;
+      font-size: 10px;
+    }
+    #fdr-card.open { display: block; }
+    .fdr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fb923c;
+      font-weight: 900;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+    .fdr-close {
+      appearance: none;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #94a3b8;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      cursor: pointer;
+    }
+    .fdr-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .fdr-k { color: #94a3b8; font-weight: 700; }
+    .fdr-v { color: #f8fafc; font-weight: 900; text-align: right; }
+    .fdr-cause {
+      margin-top: 5px;
+      padding: 4px 6px;
+      background: #1e293b;
+      border-left: 3px solid #fb923c;
+      color: #fde047;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    #thr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .mini-sw {
+      appearance: none;
+      width: 38px;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 8px;
+      font-weight: 900;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.68);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 0 1px #000;
+      text-shadow: 1px 1px 0 #000;
+      text-align: center;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: none;
+      line-height: 1.05;
+    }
+    .mini-sw.on {
+      background: rgba(2, 132, 199, 0.85);
+      border-color: #bae6fd;
+      color: #fff;
+    }
+    .mini-sw.dumping {
+      background: rgba(217, 119, 6, 0.88);
+      border-color: #fde68a;
+      color: #fef08a;
+    }
+
     /* ===== ERGONOMIC TOUCH CONTROLS (NEVER STRETCHED, PERFECT CIRCLES) ===== */
     #controls-layer {
       position: absolute;
@@ -581,8 +675,12 @@
       #toast {
         top: calc(max(6px, env(safe-area-inset-top)) + 82px);
       }
+      #fdr-card {
+        top: calc(max(6px, env(safe-area-inset-top)) + 80px);
+      }
       #dpad-zone { width: 116px; height: 116px; }
-      #throttle-quad { width: 30px; height: 114px; }
+      #throttle-quad { width: 30px; height: 104px; }
+      .mini-sw { width: 34px; font-size: 7.5px; padding: 3px 1px; }
       #left-deck { gap: 7px; }
       #action-pad { width: 136px; height: 126px; }
       .circ-btn { width: 52px; height: 52px; font-size: 8px; }
@@ -599,10 +697,11 @@
       .hud-badges { display: none; }
       .stat-label { font-size: 8px; }
       .stat-val { font-size: 11.5px; }
-      .bar-track { width: 52px; height: 7px; }
-      .retro-btn { font-size: 9.5px; padding: 4px 6px; min-height: 25px; }
+      .bar-track { width: 48px; height: 7px; }
+      .retro-btn { font-size: 9.5px; padding: 4px 5px; min-height: 25px; }
       #dpad-zone { width: 114px; height: 114px; }
-      #throttle-quad { width: 30px; height: 112px; }
+      #throttle-quad { width: 30px; height: 100px; }
+      .mini-sw { width: 34px; font-size: 7.5px; padding: 3px 1px; }
       #dpad-knob { width: 36px; height: 36px; margin-left: -18px; margin-top: -18px; }
       .dpad-cross-v { width: 30px; }
       .dpad-cross-h { height: 30px; }
@@ -616,8 +715,11 @@
       #fault-panel {
         top: calc(max(6px, env(safe-area-inset-top)) + 36px);
         width: min(360px, calc(100vw - 20px));
-        max-height: calc(100dvh - 165px);
+        max-height: calc(100dvh - 160px);
         padding: 6px;
+      }
+      #fdr-card {
+        top: calc(max(6px, env(safe-area-inset-top)) + 38px);
       }
       #kb-hint { display: none; }
     }
@@ -643,6 +745,10 @@
           <span class="stat-val" id="hud-g">1.0G</span>
         </div>
         <div class="stat-box">
+          <span class="stat-label">FUEL</span>
+          <span class="stat-val" id="hud-fuel">100%</span>
+        </div>
+        <div class="stat-box">
           <span class="stat-label">INTEGRIDAD</span>
           <div class="hp-row">
             <div class="bar-track"><div class="bar-fill" id="hud-hp-bar"></div></div>
@@ -658,6 +764,7 @@
       </div>
 
       <div class="hud-actions">
+        <button id="btn-fdr" class="retro-btn" type="button" title="Caja Negra / Forense (B)" style="border-color:#fdba74;background:#431407;">📼 FDR</button>
         <button id="btn-mesh" class="retro-btn btn-mesh" type="button" title="Ver malla Soft-Body (X)">🕸 MALLA</button>
         <button id="btn-slo" class="retro-btn btn-slo" type="button" title="Cámara lenta (T)">1X</button>
         <button id="btn-mute" class="retro-btn btn-mute" type="button" title="Sonido retro (M)">SFX</button>
@@ -666,6 +773,22 @@
         <button id="btn-fs" class="retro-btn" type="button" title="Pantalla completa / Horizontal">⛶</button>
       </div>
     </header>
+
+    <!-- FORENSIC BLACK-BOX / CAJA NEGRA OVERLAY -->
+    <aside id="fdr-card" aria-label="Caja Negra e Informe Forense de Impacto">
+      <div class="fdr-head">
+        <span>📼 CAJA NEGRA (FDR FORENSE)</span>
+        <button id="btn-fdr-close" class="fdr-close" type="button">✕</button>
+      </div>
+      <div class="fdr-row"><span class="fdr-k">ESTADO VUELO</span><span class="fdr-v" id="fdr-status">EN PISTA (INTACTO)</span></div>
+      <div class="fdr-row"><span class="fdr-k">VEL. IMPACTO / SINK</span><span class="fdr-v" id="fdr-vel">0 KT / 0.0 M/S</span></div>
+      <div class="fdr-row"><span class="fdr-k">PICO FUERZA G</span><span class="fdr-v" id="fdr-peakg">1.0G</span></div>
+      <div class="fdr-row"><span class="fdr-k">BODEGA / SUB-SUELO</span><span class="fdr-v" id="fdr-crush">0% APLASTADO</span></div>
+      <div class="fdr-row"><span class="fdr-k">PERNOS MOTOR (FUSE)</span><span class="fdr-v" id="fdr-fuse">INTACTOS (2/2)</span></div>
+      <div class="fdr-row"><span class="fdr-k">TANQUES ALA (JET-A1)</span><span class="fdr-v" id="fdr-tanks">SELLADOS</span></div>
+      <div class="fdr-row"><span class="fdr-k">SUPERVIVENCIA CABINA</span><span class="fdr-v" id="fdr-surv" style="color:#4ade80;">100% ALTA</span></div>
+      <div class="fdr-cause" id="fdr-cause">Esperando telemetría de vuelo o impacto...</div>
+    </aside>
 
     <!-- SANDBOX MENU: AIRCRAFT + WEATHER + LIVE FAULTS -->
     <aside id="fault-panel" aria-label="Menú Sandbox y Panel de Fallas">
@@ -690,11 +813,17 @@
       </div>
 
       <div class="panel-sec">
-        <span>⚠ PROVOCAR FALLAS EN VIVO</span>
+        <span>⚠ PROVOCAR FALLAS REALISTAS</span>
       </div>
       <div class="fault-grid">
+        <button class="fault-btn" data-fault="bird_strike" type="button">
+          <span class="f-left"><span class="fault-dot"></span>Impacto de aves</span><span>🦅</span>
+        </button>
+        <button class="fault-btn" data-fault="fuel_leak" type="button">
+          <span class="f-left"><span class="fault-dot"></span>Fuga tanque alar</span><span>⛽</span>
+        </button>
         <button class="fault-btn" data-fault="engine" type="button">
-          <span class="f-left"><span class="fault-dot"></span>Explosión motor</span><span>🔥</span>
+          <span class="f-left"><span class="fault-dot"></span>Fallo no contenido</span><span>🔥</span>
         </button>
         <button class="fault-btn" data-fault="wing_fire" type="button">
           <span class="f-left"><span class="fault-dot"></span>Incendio en ala</span><span>☄</span>
@@ -715,10 +844,10 @@
           <span class="f-left"><span class="fault-dot"></span>Colapso de tren</span><span>🛞</span>
         </button>
         <button class="fault-btn" data-fault="microburst" type="button">
-          <span class="f-left"><span class="fault-dot"></span>Ráfaga / Cizalladura</span><span>🌪</span>
+          <span class="f-left"><span class="fault-dot"></span>Cizalladura viento</span><span>🌪</span>
         </button>
         <button class="fault-btn danger-all" data-fault="total" type="button">
-          <span>💥 EXPLOSIÓN TOTAL SOFT-BODY</span>
+          <span>💥 DESINTEGRACIÓN CATASTRÓFICA</span>
         </button>
       </div>
     </aside>
@@ -740,13 +869,17 @@
           </div>
         </div>
 
-        <div id="throttle-quad" aria-label="Palanca de potencia">
-          <span class="thr-lbl">POT</span>
-          <div id="thr-track">
-            <div id="thr-fill"></div>
-            <div id="thr-handle"></div>
+        <div id="thr-col">
+          <button id="btn-flap" class="mini-sw" type="button" title="Flaps aterrizaje (C)">FLAP<br>0°</button>
+          <button id="btn-dump" class="mini-sw" type="button" title="Vaciar combustible (U)">DUMP<br>⛽</button>
+          <div id="throttle-quad" aria-label="Palanca de potencia">
+            <span class="thr-lbl">POT</span>
+            <div id="thr-track">
+              <div id="thr-fill"></div>
+              <div id="thr-handle"></div>
+            </div>
+            <span class="thr-lbl" id="thr-pct">0%</span>
           </div>
-          <span class="thr-lbl" id="thr-pct">0%</span>
         </div>
       </div>
 
@@ -758,7 +891,7 @@
       </div>
     </div>
 
-    <div id="kb-hint">Arrastra el avión con el dedo · W/S: Cabeceo · D/A: Potencia · V: Alabeo · X: Malla Soft-Body · G: Tren · Shift: Turbo · R: Reset</div>
+    <div id="kb-hint">Arrastra avión · W/S: Cabeceo · D/A: Potencia · C: Flaps · U: Dump Fuel · B: Caja Negra · V: Alabeo · X: Malla · G: Tren · R: Reset</div>
   </div>
   <script>
   (() => {
@@ -799,10 +932,12 @@
     }
     resizeCanvas();
 
-    // Gentle mobile haptic feedback helper
+    // Gentle mobile haptic feedback helper (guarded by userActivation to prevent pre-tap console warnings)
     function vibrate(pattern) {
       try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
+        if (!navigator.vibrate) return;
+        if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+        navigator.vibrate(pattern);
       } catch (_) {}
     }
 
@@ -1047,21 +1182,34 @@
     // =========================================================================
     const RUNWAY_Y = 0;
     const RW1_START = -340, RW1_END = 2200;
+    const WATER_START = 3420, WATER_END = 4360, WATER_Y = 5;
     const RW2_START = 4600, RW2_END = 6800;
 
     function isOnRunwayX(wx) {
       return (wx >= RW1_START && wx <= RW1_END) || (wx >= RW2_START && wx <= RW2_END);
     }
 
+    function isInWaterX(wx) {
+      return wx >= WATER_START && wx <= WATER_END;
+    }
+
     function getTerrainY(wx) {
       if (isOnRunwayX(wx)) return RUNWAY_Y;
 
+      // Smooth seabed basin for Hudson-style water ditching bay
+      if (isInWaterX(wx)) {
+        const edge = Math.min(wx - WATER_START, WATER_END - wx);
+        const depthFrac = Math.min(1, edge / 110);
+        return RUNWAY_Y + 38 * depthFrac;
+      }
+
       let dist = 9999;
       if (wx < RW1_START) dist = RW1_START - wx;
-      else if (wx > RW1_END && wx < RW2_START) dist = Math.min(wx - RW1_END, RW2_START - wx);
+      else if (wx > RW1_END && wx < WATER_START) dist = Math.min(wx - RW1_END, WATER_START - wx);
+      else if (wx > WATER_END && wx < RW2_START) dist = Math.min(wx - WATER_END, RW2_START - wx);
       else if (wx > RW2_END) dist = wx - RW2_END;
 
-      const ramp = Math.min(1, dist / 260);
+      const ramp = Math.min(1, dist / 220);
       const smooth = ramp * ramp * (3 - 2 * ramp);
       const h1 = Math.sin(wx * 0.0022) * 52;
       const h2 = Math.sin(wx * 0.0061 + 1.3) * 20;
@@ -1092,14 +1240,39 @@
       });
     }
 
-    // Knockable props, destructible crash-test block towers, and aerial balloons/rings
+    // Knockable props, destructible towers, balloons, rings, bird flocks & forensic ground scars/fires
     let props = [];
     let crashBlocks = [];
     let balloons = [];
     let skyRings = [];
+    let birdFlocks = [];
+    let groundScars = [];
+    let groundFires = [];
+
+    function addGroundScar(x, y, kind = 'skid', w = 5) {
+      if (groundScars.length > 260) groundScars.shift();
+      const last = groundScars[groundScars.length - 1];
+      if (last && last.kind === kind && Math.abs(last.x - x) < 3.5) return;
+      groundScars.push({ x, y, w, kind });
+    }
+
+    function addGroundFirePool(x, y, intensity = 1.0) {
+      if (groundFires.length > 48) groundFires.shift();
+      for (const gf of groundFires) {
+        if (Math.abs(gf.x - x) < 8) {
+          gf.life = Math.max(gf.life, 9 + intensity * 7);
+          gf.intensity = Math.min(1.5, gf.intensity + 0.25);
+          return;
+        }
+      }
+      const dur = 9 + Math.random() * 8 * intensity;
+      groundFires.push({ x, y, life: dur, maxLife: dur, intensity });
+    }
 
     function resetWorldObjects() {
       props = [];
+      groundScars = [];
+      groundFires = [];
       const conePos = [-140, 260, 720, 1280, 1850, 2120, 4700, 5300, 6100];
       for (let i = 0; i < conePos.length; i++) {
         const px = conePos[i];
@@ -1109,9 +1282,9 @@
         });
       }
 
-      // Destructible crash-test brick towers between Airport 1 and Airport 2
+      // Destructible crash-test brick towers on hills (outside water bay)
       crashBlocks = [];
-      const towerXs = [2380, 3150, 4380];
+      const towerXs = [2380, 3150, 4460];
       for (let t = 0; t < towerXs.length; t++) {
         const baseX = towerXs[t];
         const groundY = getTerrainY(baseX);
@@ -1130,11 +1303,18 @@
         }
       }
 
+      // Animated Bird Flocks (real Bird-Strike hazard near climb-out & bay!)
+      birdFlocks = [
+        { x: 920, y: -78, vx: -18, count: 6, hit: false },
+        { x: 2050, y: -125, vx: -22, count: 7, hit: false },
+        { x: 3850, y: -88, vx: -16, count: 6, hit: false }
+      ];
+
       // Floating pixel hot-air balloons
       balloons = [
-        { x: 950, baseY: -155, y: -155, vx: 0, vy: 0, popped: false, color: '#ef4444', stripe: '#facc15' },
-        { x: 1950, baseY: -220, y: -220, vx: 0, vy: 0, popped: false, color: '#3b82f6', stripe: '#f8fafc' },
-        { x: 3450, baseY: -260, y: -260, vx: 0, vy: 0, popped: false, color: '#a855f7', stripe: '#fde047' },
+        { x: 1150, baseY: -165, y: -165, vx: 0, vy: 0, popped: false, color: '#ef4444', stripe: '#facc15' },
+        { x: 2150, baseY: -225, y: -225, vx: 0, vy: 0, popped: false, color: '#3b82f6', stripe: '#f8fafc' },
+        { x: 3650, baseY: -250, y: -250, vx: 0, vy: 0, popped: false, color: '#a855f7', stripe: '#fde047' },
         { x: 5100, baseY: -175, y: -175, vx: 0, vy: 0, popped: false, color: '#22c55e', stripe: '#ffffff' }
       ];
 
@@ -1142,7 +1322,7 @@
       skyRings = [
         { x: 1450, y: -135, r: 24, passed: false },
         { x: 2750, y: -210, r: 24, passed: false },
-        { x: 3950, y: -165, r: 24, passed: false }
+        { x: 4050, y: -150, r: 24, passed: false }
       ];
     }
 
@@ -1277,14 +1457,14 @@
       }
 
       // Tail fin soft-body truss nodes above stations 0..1
-      const fin0 = addSbNode(-6.8, -2.5, 0.75, 'fin', 0);
-      const fin1 = addSbNode(-7.2, -4.0, 0.65, 'fin', 0);
+      const fin0 = addSbNode(-6.8, -2.5, 0.95, 'fin', 0);
+      const fin1 = addSbNode(-7.2, -4.0, 0.92, 'fin', 0);
 
       // Oleo-pneumatic spring-damper wheel mass nodes
-      const wheelMain = addSbNode(-2.0, 3.6, 0.9, 'wheelM', 3);
-      const wheelFront = addSbNode(7.2, 3.6, 0.85, 'wheelF', 8);
+      const wheelMain = addSbNode(-2.0, 3.6, 0.95, 'wheelM', 3);
+      const wheelFront = addSbNode(7.2, 3.6, 0.92, 'wheelF', 8);
 
-      const addSpring = (a, b, kMul = 1.0, kind = 'struct', canBreak = true) => {
+      const addSpring = (a, b, kMul = 1.0, kind = 'struct', canBreak = true, yieldMul = 1.0, breakMul = 1.0) => {
         const na = sbNodes[a], nb = sbNodes[b];
         const len = Math.hypot(nb.x - na.x, nb.y - na.y);
         sbSprings.push({
@@ -1292,27 +1472,36 @@
           origLen: len,
           restLen: len,
           k: preset.stiffness * kMul,
-          damp: 92 * Math.sqrt(kMul),
-          yieldStrain: preset.yieldStrain * (kind === 'bend' ? 1.15 : 1.0),
-          breakStrain: preset.breakStrain * (kind === 'bend' ? 1.25 : 1.0),
-          kind,       // 'struct' | 'shear' | 'bend' | 'gear'
+          damp: 84 * Math.sqrt(kMul),
+          yieldStrain: preset.yieldStrain * (kind === 'bend' ? 1.15 : 1.0) * yieldMul,
+          breakStrain: preset.breakStrain * (kind === 'bend' ? 1.25 : 1.0) * breakMul,
+          kind,       // 'struct' | 'shear' | 'bend' | 'gear' | 'rib'
           canBreak,
           broken: false,
           strain: 0
         });
       };
 
-      // Vertical ribs
+      // Vertical sub-floor crush ribs (designed to plastically compress & absorb vertical crash energy!)
       for (let s = 0; s < STATIONS_X.length; s++) {
-        addSpring(topIds[s], botIds[s], 1.15, 'struct');
+        const isWingBox = (s >= 4 && s <= 6);
+        addSpring(topIds[s], botIds[s], isWingBox ? 1.35 : 1.05, 'rib', true, 0.68, 1.30);
       }
-      // Longitudinal top/bottom spars + X-diagonal shear braces in every bay
+      // Longitudinal top/bottom spars + X-diagonal shear braces calibrated to real fuselage break points:
+      // - Bays 4..6: Reinforced Center Wing Box (+38% strength)
+      // - Bay 7 (aft of cockpit) & Bay 2 (aft of wing): Real circumferential break joints (0.76x break threshold)
       const bays = [];
       for (let s = 0; s < STATIONS_X.length - 1; s++) {
-        const sTop = sbSprings.length; addSpring(topIds[s], topIds[s + 1], 1.1, 'struct');
-        const sBot = sbSprings.length; addSpring(botIds[s], botIds[s + 1], 1.1, 'struct');
-        const sD1  = sbSprings.length; addSpring(topIds[s], botIds[s + 1], 0.95, 'shear');
-        const sD2  = sbSprings.length; addSpring(botIds[s], topIds[s + 1], 0.95, 'shear');
+        const isWingBox = (s >= 4 && s <= 6);
+        const isBreakJoint = (s === 7 || s === 2);
+        const kSec = isWingBox ? 1.32 : (isBreakJoint ? 0.92 : 1.08);
+        const brkMul = isWingBox ? 1.38 : (isBreakJoint ? 0.76 : 1.0);
+        const yldMul = isBreakJoint ? 0.82 : (s >= 8 ? 0.75 : 1.0); // Nose radome/cockpit forward crumple
+
+        const sTop = sbSprings.length; addSpring(topIds[s], topIds[s + 1], kSec, 'struct', true, yldMul, brkMul);
+        const sBot = sbSprings.length; addSpring(botIds[s], botIds[s + 1], kSec * 0.96, 'struct', true, yldMul * 0.88, brkMul * 0.92);
+        const sD1  = sbSprings.length; addSpring(topIds[s], botIds[s + 1], kSec * 0.90, 'shear', true, yldMul, brkMul);
+        const sD2  = sbSprings.length; addSpring(botIds[s], topIds[s + 1], kSec * 0.90, 'shear', true, yldMul, brkMul);
         bays.push({
           idx: s,
           tl: topIds[s], tr: topIds[s + 1],
@@ -1320,10 +1509,11 @@
           springs: [sTop, sBot, sD1, sD2]
         });
       }
-      // 2-bay bending springs for realistic beam flex along fuselage spine
+      // 2-bay bending springs along fuselage spine (weaker across natural break joints 2 & 7)
       for (let s = 0; s < STATIONS_X.length - 2; s++) {
-        addSpring(topIds[s], topIds[s + 2], 0.65, 'bend');
-        addSpring(botIds[s], botIds[s + 2], 0.65, 'bend');
+        const crossesJoint = (s === 1 || s === 2 || s === 6 || s === 7);
+        addSpring(topIds[s], topIds[s + 2], 0.65, 'bend', true, 1.0, crossesJoint ? 0.78 : 1.1);
+        addSpring(botIds[s], botIds[s + 2], 0.65, 'bend', true, 0.9, crossesJoint ? 0.75 : 1.1);
       }
 
       // Tail fin bracing springs
@@ -1576,7 +1766,29 @@
         peakAltM: 0,
         lastTouchdownVy: 0,
         scrapeIntensity: 0,
+        fuel: 1.0,
+        fuelDumping: false,
+        tankRupturedL: false,
+        tankRupturedR: false,
+        flapStep: 0, // 0=0°, 1=20°, 2=40°
+        flapJammed: false,
+        fusePinL: true,
+        fusePinR: true,
+        engSurgeL: 0,
+        engSurgeR: 0,
+        stalling: false,
+        inWater: false,
+        fdr: {
+          status: 'EN PISTA (INTACTO)',
+          impactKt: 0,
+          impactSinkMs: 0,
+          peakG: 1.0,
+          subfloorCrush: 0,
+          cabinSurv: 100,
+          cause: 'Aeronave intacta en pista. Lista para despegue.'
+        },
         faults: {
+          bird_strike: false, fuel_leak: false,
           engine: false, wing_fire: false, tail_loss: false, wing_snap: false,
           hydraulic: false, electric: false, gear_jam: false, microburst: false, total: false
         },
@@ -1636,6 +1848,10 @@
       cam.shake = 0;
       const lbl = document.getElementById('lbl-plane-name');
       if (lbl) lbl.textContent = plane.preset.label;
+      const bf = document.getElementById('btn-flap');
+      if (bf) { bf.innerHTML = 'FLAP<br>0°'; bf.classList.remove('on'); }
+      const bd = document.getElementById('btn-dump');
+      if (bd) bd.classList.remove('dumping');
       syncFaultButtonsUI();
       updateBadgesUI();
       updateThrottleSliderUI(0);
@@ -1944,8 +2160,67 @@
       spawnSparks(x, y, big ? 28 : 14, big ? 180 : 120);
     }
 
+    // Realistic Jet-A1 Kerosene Deflagration (rolling fireball + dense black soot + ground fire pool, scaled by remaining fuel!)
+    function spawnFuelDeflagration(x, y, fuelFactor = 1.0) {
+      if (fuelFactor < 0.08) {
+        spawnSparks(x, y, 10, 95);
+        return;
+      }
+      const scale = Math.min(1.3, 0.45 + fuelFactor * 0.85);
+      cam.shake = Math.max(cam.shake, 4.5 * scale);
+      audio.playExplosion(scale > 0.95);
+      vibrate(35);
+
+      const count = Math.round(22 * scale);
+      for (let i = 0; i < count; i++) {
+        const vx = plane.vx * (0.25 + Math.random() * 0.35) + (Math.random() - 0.5) * 75 * scale;
+        const vy = -18 - Math.random() * 68 * scale;
+        const col = i % 4 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626');
+        spawnParticle(x + (Math.random() - 0.5) * 8, y + (Math.random() - 0.5) * 5, vx, vy, col, Math.random() < 0.6 ? 4 : 3, 0.32 + Math.random() * 0.35, -35, 0.93, 'fire');
+      }
+      for (let i = 0; i < Math.round(16 * scale); i++) {
+        spawnSmoke(x + (Math.random() - 0.5) * 10, y - 3, true, 5, plane.vx * 0.15 + (Math.random() - 0.5) * 40, -28 - Math.random() * 25);
+      }
+      const surfY = isInWaterX(x) ? WATER_Y : getTerrainY(x);
+      if (Math.abs(y - surfY) < 28) {
+        addGroundFirePool(x, surfY, scale);
+      }
+    }
+
+    function recordForensicEvent(status, cause, impactKt = null, sinkMs = null) {
+      if (!plane) return;
+      plane.fdr.status = status;
+      plane.fdr.cause = cause;
+      if (impactKt !== null) plane.fdr.impactKt = Math.max(plane.fdr.impactKt, Math.round(impactKt));
+      if (sinkMs !== null) plane.fdr.impactSinkMs = Math.max(plane.fdr.impactSinkMs, Number(sinkMs));
+    }
+
+    // Real airliner under-wing engine pylon Fuse-Pin shear: detaches engine pod cleanly forward without blowing up wing tank!
+    function shearEngineFusePin(side, reason = 'Sobrecarga en perno fusible (Fuse Pin)') {
+      const isL = side === 'L';
+      if (isL && !plane.fusePinL) return;
+      if (!isL && !plane.fusePinR) return;
+      if (isL) plane.fusePinL = false; else plane.fusePinR = false;
+
+      const zName = isL ? 'engine_left' : 'engine_right';
+      const engCells = plane.cells.filter(c => c.intact && c.zone === zName);
+      if (!engCells.length) return;
+
+      const roll = plane.viewRoll + plane.damageRoll;
+      const w = cellToWorld(engCells[0], roll);
+      for (const c of engCells) c.intact = false;
+      // Engine pod slides/tumbles forward with aircraft momentum!
+      spawnDebrisGroup(engCells, Math.cos(plane.angle) * 28, -14, 25, w.x, w.y);
+      spawnSparks(w.x, w.y, 14, 95);
+      audio.playSnap();
+      vibrate(30);
+      recomputeAeroStats();
+      recordForensicEvent('DESPRENDIMIENTO MOTOR', reason);
+      showToast(isL ? '¡PERNO FUSIBLE: MOTOR IZQ DESPRENDIDO!' : '¡PERNO FUSIBLE: MOTOR DER DESPRENDIDO!');
+    }
+
     // =========================================================================
-    // 6. EXPANDED LIVE FAULTS (9 REAL-TIME SOFT-BODY & SYSTEM FAILURES)
+    // 6. EXPANDED LIVE FAULTS (11 REAL-WORLD AVIATION FAILURES)
     // =========================================================================
     let lastEngineTarget = 0, lastWingTarget = 0;
 
@@ -1954,22 +2229,55 @@
       if (!plane) return;
       const roll = plane.viewRoll + plane.damageRoll;
 
-      if (type === 'engine') {
+      if (type === 'bird_strike') {
+        plane.faults.bird_strike = true;
+        const side = lastEngineTarget++ % 2 === 0 ? 'R' : 'L';
+        const zName = side === 'R' ? 'engine_right' : 'engine_left';
+        const eng = plane.cells.find(c => c.intact && c.zone === zName);
+        const w = eng ? cellToWorld(eng, roll) : { x: plane.x + 12, y: plane.y };
+        // Feathers + compressor stall flames out front & back!
+        for (let i = 0; i < 14; i++) {
+          spawnParticle(w.x, w.y, (Math.random() - 0.5) * 90, (Math.random() - 0.5) * 80, i % 2 ? '#f8fafc' : '#475569', 2, 0.55, 65, 0.94);
+        }
+        spawnSparks(w.x, w.y, 12, 105);
+        spawnFire(w.x + 5, w.y, plane.vx * 0.4 + 40, -10);
+        spawnFire(w.x - 5, w.y, plane.vx * 0.1 - 50, -10);
+        if (side === 'R') plane.engSurgeR = 8.0; else plane.engSurgeL = 8.0;
+        // Damage fan intake cell
+        if (eng) { eng.hp = Math.min(eng.hp, 25); eng.char = 0.65; }
+        audio.playImpact(0.95);
+        audio.playAlarm();
+        recordForensicEvent('INGESTA DE AVES', 'Bird Strike con pérdida de compresor (Compressor Surge)');
+        showToast('¡IMPACTO DE AVES — FALLO DE COMPRESOR!');
+      }
+
+      else if (type === 'fuel_leak') {
+        plane.faults.fuel_leak = true;
+        plane.tankRupturedL = true;
+        recordForensicEvent('FUGA COMBUSTIBLE', 'Desgarro en tanque integral de ala (fuga de Jet-A1)');
+        audio.playAlarm();
+        showToast('¡FUGA EN TANQUE ALAR — RIESGO DE INCENDIO!');
+      }
+
+      else if (type === 'engine') {
         plane.faults.engine = true;
         const order = lastEngineTarget++ % 2 === 0 ? ['engine_right', 'engine_left'] : ['engine_left', 'engine_right'];
         const targetZone = order.find(z => plane.cells.some(c => c.intact && c.zone === z));
         if (!targetZone) { showToast('SIN MOTORES RESTANTES'); return; }
         const engCells = plane.cells.filter(c => c.intact && c.zone === targetZone);
         const w = cellToWorld(engCells[0], roll);
-        spawnExplosion(w.x, w.y, 28, false);
+        // Uncontained turbine rotor burst punctures adjacent wing fuel tank!
+        spawnExplosion(w.x, w.y, 26, false);
         for (const c of engCells) { c.char = 0.9; c.fire = 0.9; breakCell(c, 0, 15, 115, w.x, w.y); }
-        // Plastically bend the wing spar where engine exploded!
+        if (targetZone === 'engine_right') { plane.fusePinR = false; plane.tankRupturedR = true; }
+        else { plane.fusePinL = false; plane.tankRupturedL = true; }
         const spar = targetZone === 'engine_right' ? plane.wingSpars.R : plane.wingSpars.L;
         if (spar[3]) { spar[3].restY -= 0.7; spar[3].vy -= 14; spar[3].fire = 0.9; }
         detachDisconnectedComponents(w.x, w.y, 85);
         recomputeAeroStats();
         audio.playAlarm();
-        showToast(targetZone === 'engine_right' ? '¡EXPLOSIÓN MOTOR DERECHO!' : '¡EXPLOSIÓN MOTOR IZQUIERDO!');
+        recordForensicEvent('FALLO NO CONTENIDO', 'Estallido de disco de turbina perforó tanque alar');
+        showToast('¡FALLO DE MOTOR NO CONTENIDO!');
       }
 
       else if (type === 'wing_fire') {
@@ -1977,30 +2285,27 @@
         const order = lastWingTarget++ % 2 === 0 ? ['wing_left', 'wing_right'] : ['wing_right', 'wing_left'];
         const targetZone = order.find(z => plane.cells.some(c => c.intact && c.zone === z));
         if (!targetZone) { showToast('ALAS DESTRUIDAS'); return; }
+        if (targetZone === 'wing_left') plane.tankRupturedL = true; else plane.tankRupturedR = true;
         for (const c of plane.cells) {
           if (c.intact && c.zone === targetZone && Math.abs(c.rz) >= 2 && Math.abs(c.rz) <= 5) {
             c.fire = 1.0; c.char = Math.max(c.char, 0.4);
           }
         }
         const sample = plane.cells.find(c => c.intact && c.zone === targetZone);
-        if (sample) { const w = cellToWorld(sample, roll); spawnExplosion(w.x, w.y, 16, false); }
+        if (sample) { const w = cellToWorld(sample, roll); spawnFuelDeflagration(w.x, w.y, plane.fuel); }
         audio.playAlarm();
-        showToast(targetZone === 'wing_left' ? '¡INCENDIO EN ALA IZQUIERDA!' : '¡INCENDIO EN ALA DERECHA!');
+        recordForensicEvent('INCENDIO ALAR', 'Ignición de vapores Jet-A1 en tanque de ala');
+        showToast(targetZone === 'wing_left' ? '¡INCENDIO EN TANQUE ALA IZQ!' : '¡INCENDIO EN TANQUE ALA DER!');
       }
 
       else if (type === 'tail_loss') {
         plane.faults.tail_loss = true;
-        // Snap the soft-body springs in tail bay 1 & 2!
         let snapped = false;
         for (const bIdx of [1, 2]) {
           for (const sIdx of plane.bays[bIdx].springs) {
-            if (!plane.sbSprings[sIdx].broken) {
-              plane.sbSprings[sIdx].broken = true;
-              snapped = true;
-            }
+            if (!plane.sbSprings[sIdx].broken) { plane.sbSprings[sIdx].broken = true; snapped = true; }
           }
         }
-        // Also snap 2-hop bending springs crossing station 2
         for (const sp of plane.sbSprings) {
           const sa = plane.sbNodes[sp.a].station, sb = plane.sbNodes[sp.b].station;
           if (Math.min(sa, sb) <= 1 && Math.max(sa, sb) >= 2) sp.broken = true;
@@ -2011,7 +2316,8 @@
         spawnSmoke(nTail.x, nTail.y, true, 4);
         detachDisconnectedComponents(nTail.x, nTail.y, 65);
         audio.playAlarm();
-        showToast('¡FRACTURA SOFT-BODY DE COLA!');
+        recordForensicEvent('FRACTURA TRASERA', 'Separación estructural en mamparo de presión trasero (Bay 2)');
+        showToast('¡FRACTURA ESTRUCTURAL DE COLA!');
       }
 
       else if (type === 'wing_snap') {
@@ -2021,13 +2327,16 @@
         const breakZ = Math.max(2, Math.floor(plane.preset.wingSpan * 0.45));
         if (!spar[breakZ] || !spar[breakZ].intact) { showToast('ALA YA FRACTURADA'); return; }
         spar[breakZ].intact = false;
+        if (side === 'L') plane.tankRupturedL = true; else plane.tankRupturedR = true;
         const zName = side === 'L' ? 'wing_left' : 'wing_right';
         const sample = plane.cells.find(c => c.intact && c.zone === zName && Math.abs(c.rz) >= breakZ);
         const w = sample ? cellToWorld(sample, roll) : { x: plane.x, y: plane.y };
         spawnSparks(w.x, w.y, 18, 120);
+        spawnFuelDeflagration(w.x, w.y, plane.fuel * 0.7);
         detachDisconnectedComponents(w.x, w.y, 75);
         audio.playAlarm();
-        showToast(side === 'L' ? '¡FRACTURA ESTRUCTURAL ALA IZQ!' : '¡FRACTURA ESTRUCTURAL ALA DER!');
+        recordForensicEvent('FALLO LARGUERO ALAR', 'Fractura de larguero principal con ruptura de tanque integral');
+        showToast(side === 'L' ? '¡FRACTURA DE LARGUERO ALA IZQ!' : '¡FRACTURA DE LARGUERO ALA DER!');
       }
 
       else if (type === 'hydraulic') {
@@ -2036,6 +2345,7 @@
         plane.hydJamBias = (Math.random() < 0.5 ? -0.5 : 0.5);
         audio.playZap();
         audio.playAlarm();
+        recordForensicEvent('PÉRDIDA HIDRÁULICA', 'Fuga total en líneas hidráulicas A/B — mandos degradados');
         showToast('¡FALLO HIDRÁULICO — CONTROLES PESADOS!');
       }
 
@@ -2047,6 +2357,7 @@
         for (let i = 0; i < 16; i++) {
           spawnParticle(nNose.x, nNose.y, (Math.random() - 0.5) * 140, (Math.random() - 0.5) * 140, i % 2 ? '#38bdf8' : '#ffffff', 2, 0.25, 80, 0.94, 'spark');
         }
+        recordForensicEvent('FALLA BUS ELÉCTRICO', 'Cortocircuito en bus de aviónica principal');
         showToast('¡CORTOCIRCUITO ELÉCTRICO EN CABINA!');
       }
 
@@ -2060,6 +2371,7 @@
         spawnSparks(wm.x, wm.y, 12, 100);
         audio.playSnap();
         vibrate(40);
+        recordForensicEvent('COLAPSO DE TREN', 'Fractura de muñones del tren principal y de nariz');
         showToast('¡COLAPSO DE AMORTIGUADORES DEL TREN!');
       }
 
@@ -2068,35 +2380,39 @@
         plane.microburstTimer = 3.2;
         cam.shake = Math.max(cam.shake, 5);
         audio.playAlarm();
+        recordForensicEvent('MICROBURST', 'Cizalladura severa de viento descendente a baja cota');
         showToast('¡CIZALLADURA / MICROBURST DESCENDENTE!');
       }
 
       else if (type === 'total') {
         plane.faults.total = true;
         plane.destroyed = true;
-        spawnExplosion(plane.x, plane.y, 70, true);
+        spawnExplosion(plane.x, plane.y, 68, true);
+        spawnFuelDeflagration(plane.x, plane.y, Math.max(0.4, plane.fuel));
         for (const sp of plane.sbSprings) sp.broken = true;
         for (const n of plane.sbNodes) {
           const dx = n.x - plane.x, dy = n.y - plane.y;
           const d = Math.hypot(dx, dy) || 1;
-          n.vx += (dx / d) * 170 + (Math.random() - 0.5) * 90;
-          n.vy += (dy / d) * 170 - 45;
+          n.vx += (dx / d) * 165 + (Math.random() - 0.5) * 85;
+          n.vy += (dy / d) * 165 - 40;
         }
         const remaining = plane.cells.filter(c => c.intact);
         for (const c of remaining) {
           c.char = 0.7 + Math.random() * 0.3;
-          c.fire = Math.random() < 0.55 ? 1.0 : 0.2;
+          c.fire = (c.zone.startsWith('wing') || c.zone.startsWith('engine')) && plane.fuel > 0.1 ? 1.0 : 0.15;
           c.hp = 0;
         }
         for (let i = 0; i < remaining.length; ) {
           const sz = Math.random() < 0.65 ? Math.min(3, remaining.length - i) : 1;
           const grp = remaining.slice(i, i + sz);
           for (const g of grp) g.intact = false;
-          spawnDebrisGroup(grp, 0, -25, 165 + Math.random() * 90, plane.x, plane.y);
+          spawnDebrisGroup(grp, 0, -25, 160 + Math.random() * 85, plane.x, plane.y);
           i += sz;
         }
+        plane.fuel = 0;
         recomputeAeroStats();
-        showToast('¡EXPLOSIÓN TOTAL SOFT-BODY!');
+        recordForensicEvent('DESINTEGRACIÓN TOTAL', 'Fallo estructural catastrófico en todos los largueros');
+        showToast('¡DESINTEGRACIÓN CATASTRÓFICA!');
       }
 
       syncFaultButtonsUI();
@@ -2185,7 +2501,69 @@
       const frontY = 0.5 * (plane.sbNodes[plane.topIds[7]].y + plane.sbNodes[plane.botIds[7]].y);
       plane.angle = Math.atan2(frontY - rearY, frontX - rearX);
 
-      const enginePower = plane.propBent ? 0.15 : (plane.engLeftRatio + plane.engRightRatio) * 0.5;
+      // --- FUEL BURN, FUEL DUMPING, TANK LEAKS & ENGINE SURGE ---
+      if (!plane.destroyed && plane.fuel > 0) {
+        if (plane.throttle > 0.02 && (plane.engLeftRatio + plane.engRightRatio) > 0.1) {
+          plane.fuel = Math.max(0, plane.fuel - (0.002 + plane.throttle * (turboOn ? 0.018 : 0.008)) * dt);
+        }
+        if (plane.fuelDumping) {
+          if (plane.fuel > 0.10) {
+            plane.fuel = Math.max(0.10, plane.fuel - 0.095 * dt);
+            const rollV = plane.viewRoll + plane.damageRoll;
+            for (const side of [-1, 1]) {
+              const zName = side < 0 ? 'wing_left' : 'wing_right';
+              const tip = plane.cells.find(c => c.intact && c.zone === zName && Math.abs(c.rz) >= plane.preset.wingSpan - 1);
+              if (tip && Math.random() < dt * 35) {
+                const w = cellToWorld(tip, rollV);
+                spawnParticle(w.x - Math.cos(plane.angle) * 4, w.y, plane.vx * 0.25 - 35, plane.vy * 0.2 + (Math.random() - 0.5) * 14, '#e0f2fe', 2, 0.45, 12, 0.95, 'smoke');
+              }
+            }
+          } else {
+            plane.fuelDumping = false;
+            const bd = document.getElementById('btn-dump');
+            if (bd) bd.classList.remove('dumping');
+            showToast('VACIADO COMPLETO — RESERVA MÍNIMA (10%)');
+          }
+        }
+        if (plane.tankRupturedL || plane.tankRupturedR) {
+          plane.fuel = Math.max(0, plane.fuel - 0.045 * dt);
+          if (Math.random() < dt * 26) {
+            const sideZone = plane.tankRupturedL ? 'wing_left' : 'wing_right';
+            const leakCell = plane.cells.find(c => c.intact && c.zone === sideZone && Math.abs(c.rz) <= 3);
+            if (leakCell) {
+              const w = cellToWorld(leakCell, plane.viewRoll + plane.damageRoll);
+              spawnParticle(w.x, w.y, plane.vx * 0.2 - 25, plane.vy * 0.2 + 12, '#bae6fd', 2, 0.38, 45, 0.95, 'smoke');
+              // Sparks during ground slide ignite leaking Jet-A1!
+              if (plane.scrapeIntensity > 0.25 && Math.random() < 0.25) {
+                leakCell.fire = 1.0;
+                spawnFuelDeflagration(w.x, w.y, plane.fuel);
+              }
+            }
+          }
+        }
+      }
+
+      // Compressor surge sputtering after Bird Strike
+      let surgeFactorL = 1.0, surgeFactorR = 1.0;
+      if (plane.engSurgeL > 0) {
+        plane.engSurgeL = Math.max(0, plane.engSurgeL - dt);
+        surgeFactorL = Math.sin(simTime * 28) > 0.2 ? 0.55 : 0.15;
+        if (Math.random() < dt * 7 && plane.throttle > 0.2) {
+          const ec = plane.cells.find(c => c.intact && c.zone === 'engine_left');
+          if (ec) { const w = cellToWorld(ec, plane.viewRoll + plane.damageRoll); spawnFire(w.x - 4, w.y, -40, -8); }
+        }
+      }
+      if (plane.engSurgeR > 0) {
+        plane.engSurgeR = Math.max(0, plane.engSurgeR - dt);
+        surgeFactorR = Math.sin(simTime * 31 + 1) > 0.2 ? 0.55 : 0.15;
+        if (Math.random() < dt * 7 && plane.throttle > 0.2) {
+          const ec = plane.cells.find(c => c.intact && c.zone === 'engine_right');
+          if (ec) { const w = cellToWorld(ec, plane.viewRoll + plane.damageRoll); spawnFire(w.x - 4, w.y, -40, -8); }
+        }
+      }
+
+      const hasFuel = plane.fuel > 0.002 ? 1.0 : 0.0;
+      const enginePower = (plane.propBent ? 0.15 : (plane.engLeftRatio * surgeFactorL + plane.engRightRatio * surgeFactorR) * 0.5) * hasFuel;
       const wingPower = (plane.wingLeftRatio + plane.wingRightRatio) * 0.5;
       const totalSpeed = Math.hypot(plane.vx, plane.vy);
 
@@ -2206,25 +2584,28 @@
       }
       if (plane.microburstTimer > 0) {
         plane.microburstTimer -= dt;
-        windGy += 145; // Intense downdraft shear!
+        windGy += 145;
         windGx -= 45;
         if (plane.microburstTimer <= 0) plane.faults.microburst = false;
       }
 
-      // Fire spread & spring heat-weakening
+      // Fire spread & spring heat-weakening (concentrated in fuel-bearing wing/center zones)
       let anyFire = false, fireBroke = false;
       const roll = plane.viewRoll + plane.damageRoll;
       for (const c of plane.cells) {
         if (!c.intact || c.fire <= 0) continue;
         anyFire = true;
+        if (plane.fuel <= 0.02) c.fire = Math.max(0, c.fire - dt * 0.25); // Fire starves once fuel exhausted!
         c.char = Math.min(1, c.char + dt * 0.22);
-        c.hp -= dt * (8 + c.fire * 8);
+        c.hp -= dt * (7.5 + c.fire * 7.5);
         const w = cellToWorld(c, roll);
         if (Math.random() < dt * 24) spawnFire(w.x, w.y, plane.vx * 0.15, plane.vy * 0.15 - 15);
         if (Math.random() < dt * 15) spawnSmoke(w.x, w.y, true, 3, plane.vx * 0.08 - 10, -22);
-        if (Math.random() < dt * 0.42 && c.neighbors.length) {
+        if (Math.random() < dt * 0.40 && c.neighbors.length && plane.fuel > 0.03) {
           const nb = plane.cells[c.neighbors[(Math.random() * c.neighbors.length) | 0]];
-          if (nb && nb.intact && nb.fire < 0.3) nb.fire = Math.min(1, nb.fire + 0.55);
+          if (nb && nb.intact && nb.fire < 0.3 && (nb.zone.startsWith('wing') || nb.zone === 'fuselage' || nb.zone.startsWith('engine'))) {
+            nb.fire = Math.min(1, nb.fire + 0.55);
+          }
         }
         if (c.hp <= 0) { breakCell(c, 0, -10, 55, w.x, w.y); fireBroke = true; }
       }
@@ -2238,15 +2619,30 @@
       connMass = Math.max(1, connMass);
 
       const fx = Math.cos(plane.angle), fy = Math.sin(plane.angle);
-      const ux = fy, uy = -fx; // Upward wing normal (-Y is up)
+      const ux = fy, uy = -fx;
       const altM = Math.max(0, (RUNWAY_Y - plane.y - 10.8) * 0.45);
       const airDensity = Math.max(0.22, 1 - altM / 2300);
 
       let thrustAcc = 0, liftAcc = 0, dragAccX = 0, dragAccY = 0, pitchTorque = 0;
       const GRAVITY = 135;
+      // Real fuel weight factor: 100% fuel = 1.12x weight on wing box; 10% fuel = 0.82x weight!
+      const fuelWeightMul = 0.79 + 0.33 * plane.fuel;
 
+      plane.stalling = false;
       if (!plane.destroyed && plane.intactCells > 8) {
         thrustAcc = (plane.throttle * plane.preset.thrust + (turboOn ? plane.preset.turboThrust : 0)) * enginePower * (0.4 + 0.6 * airDensity);
+
+        // Flap overspeed structural jam (> 325 KT with full flaps!)
+        const speedKtNow = totalSpeed * 1.45;
+        if (plane.flapStep === 2 && speedKtNow > 325 && !plane.flapJammed) {
+          plane.flapJammed = true;
+          plane.flapStep = 1;
+          audio.playSnap();
+          recordForensicEvent('DAÑO DE FLAPS', 'Sobrecarga aerodinámica por exceso de velocidad con Flaps 40°');
+          showToast('¡SOBREVELOCIDAD — FLAPS TRABADOS!');
+          const bf = document.getElementById('btn-flap');
+          if (bf) bf.innerHTML = 'FLAP<br>ERR';
+        }
 
         // Exhaust particles
         if (enginePower > 0.05 && (plane.throttle > 0.15 || turboOn)) {
@@ -2267,24 +2663,35 @@
           while (aoa > Math.PI) aoa -= Math.PI * 2;
           while (aoa < -Math.PI) aoa += Math.PI * 2;
 
-          const effAoa = aoa + 0.092;
-          const stallFactor = Math.abs(aoa) < 0.48 ? 1.0 : Math.max(0.22, 1 - (Math.abs(aoa) - 0.48) * 1.15);
+          // Flaps increase camber (low-speed lift) and add approach drag
+          const flapCamber = plane.flapStep * 0.042 * wingPower;
+          const flapLiftMul = 1.0 + plane.flapStep * 0.18 * wingPower;
+          const flapDrag = plane.flapStep * 0.00026;
+
+          const effAoa = aoa + 0.092 + flapCamber;
+          const isStallAoa = Math.abs(aoa) > 0.46;
+          if (isStallAoa && !plane.onGround && !plane.inWater && totalSpeed > 34) {
+            plane.stalling = true;
+            // Aerodynamic stall buffet & nose-drop tendency!
+            pitchTorque += Math.sin(simTime * 38) * 1.9 + (aoa > 0 ? 1.6 : -1.6);
+            cam.shake = Math.max(cam.shake, 0.9);
+          }
+
+          const stallFactor = !isStallAoa ? 1.0 : Math.max(0.20, 1 - (Math.abs(aoa) - 0.46) * 1.25);
           const speedSq = plane.vx * plane.vx + plane.vy * plane.vy;
-          liftAcc = Math.min(370, speedSq * 0.0118 * plane.preset.liftMul * wingPower * airDensity) * Math.sin(Math.max(-1.1, Math.min(1.1, effAoa * 2.1))) * stallFactor;
+          liftAcc = Math.min(390, speedSq * 0.0118 * plane.preset.liftMul * flapLiftMul * wingPower * airDensity) * Math.sin(Math.max(-1.1, Math.min(1.1, effAoa * 2.1))) * stallFactor;
 
           const gearDrag = plane.gearDeploy * 0.00022;
           const damageDrag = (1 - plane.integrity / 100) * 0.00065;
-          const brakeDrag = (!plane.onGround && rawThr < -0.2) ? 0.0006 : 0;
-          const dragMag = speedSq * (0.00042 + gearDrag + damageDrag + brakeDrag + Math.abs(Math.sin(aoa)) * 0.0016) * airDensity;
+          const spoilerDrag = (rawThr < -0.2) ? (plane.onGround ? 0.0012 : 0.00065) : 0;
+          const dragMag = speedSq * (0.00042 + gearDrag + flapDrag + damageDrag + spoilerDrag + Math.abs(Math.sin(aoa)) * 0.0016) * airDensity;
           dragAccX = -(plane.vx / totalSpeed) * dragMag;
           dragAccY = -(plane.vy / totalSpeed) * dragMag;
 
-          // Dampen perpendicular sideslip proportional to wing area
           const vUp = plane.vx * ux + plane.vy * uy;
           dragAccX -= ux * vUp * (0.45 + 1.45 * wingPower) * airDensity;
           dragAccY -= uy * vUp * (0.45 + 1.45 * wingPower) * airDensity;
 
-          // Weathervane pitch stability from surviving tail!
           const stability = (0.12 + 0.88 * plane.tailRatio) * Math.min(1, totalSpeed / 95) * airDensity;
           pitchTorque += plane.tailRatio > 0.25
             ? aoa * 4.5 * stability
@@ -2298,12 +2705,15 @@
         if (Math.abs(wingDiff) > 0.25 && !plane.onGround) pitchTorque += wingDiff * 1.1;
       }
 
-      // Compute live G-load for HUD & aero-elastic wing flex!
+      // Compute live G-load & update Black-Box peak G!
       const accelUp = ((plane.vx - prevVx) / Math.max(0.004, dt)) * ux + (((plane.vy - prevVy) / Math.max(0.004, dt)) - GRAVITY) * uy;
-      const targetG = Math.max(-3.5, Math.min(9.5, accelUp / GRAVITY));
+      const targetG = Math.max(-4.5, Math.min(12.0, accelUp / GRAVITY));
       plane.gForce += (targetG - plane.gForce) * Math.min(1, dt * 10);
+      if (Math.abs(plane.gForce) > Math.abs(plane.fdr.peakG)) {
+        plane.fdr.peakG = Number(plane.gForce.toFixed(1));
+      }
 
-      // --- AERO-ELASTIC SOFT-BODY WING SPAR SIMULATION (Left & Right Beams) ---
+      // --- AERO-ELASTIC SOFT-BODY WING SPAR SIMULATION ---
       for (const sideKey of ['L', 'R']) {
         const spar = plane.wingSpars[sideKey];
         const ratio = sideKey === 'L' ? plane.wingLeftRatio : plane.wingRightRatio;
@@ -2311,11 +2721,10 @@
           const st = spar[z];
           if (!st.intact) continue;
           const spanFrac = z / (spar.length - 1);
-          // Upward aerodynamic lift bends outer wings toward negative Y (-flexY)
-          const aeroBendTarget = st.restY - (liftAcc / 145) * spanFrac * spanFrac * 1.35 * ratio;
+          const buffet = plane.stalling ? Math.sin(simTime * 44 + z) * 0.35 : 0;
+          const aeroBendTarget = st.restY + buffet - (liftAcc / 145) * spanFrac * spanFrac * 1.35 * ratio;
           const kSpar = plane.preset.wingFlexK / (0.6 + spanFrac * 0.8);
           const force = (aeroBendTarget - st.flexY) * kSpar - st.vy * 14;
-          // Neighbor shear coupling along wing span
           const prevFlex = spar[z - 1].flexY;
           const nextFlex = (z + 1 < spar.length && spar[z + 1].intact) ? spar[z + 1].flexY : st.flexY;
           const couple = ((prevFlex + nextFlex) * 0.5 - st.flexY) * 180;
@@ -2324,55 +2733,53 @@
           st.flexY += st.vy * dt;
           st.flexY = Math.max(-2.8, Math.min(2.8, st.flexY));
 
-          // Extreme G-overload plastic bend or mid-air structural wing fracture if weakened by fire!
           const bendStrain = Math.abs(st.flexY - st.restY);
-          if (bendStrain > 1.75) {
-            st.restY += (st.flexY - st.restY) * dt * 1.5;
-          }
-          if (bendStrain > (anyFire ? 1.85 : 2.55) && z >= 3) {
+          if (bendStrain > 1.75) st.restY += (st.flexY - st.restY) * dt * 1.5;
+          if (bendStrain > (anyFire ? 1.80 : 2.55) && z >= 3) {
             st.intact = false;
+            if (sideKey === 'L') plane.tankRupturedL = true; else plane.tankRupturedR = true;
             detachDisconnectedComponents(plane.x, plane.y, 60);
+            recordForensicEvent('SOBRECARGA G ALAR', 'Fallo de larguero de ala por exceso de carga aerodinámica G');
             showToast('¡SOBRECARGA G — FRACTURA DE ALA!');
           }
         }
       }
 
-      // --- 8-SUBSTEP MASS-SPRING-DAMPER INTEGRATION (480 Hz) ---
-      const SUBS = 8;
+      // --- 10-SUBSTEP MASS-SPRING-DAMPER INTEGRATION (600 Hz) ---
+      const SUBS = 10;
       const sdt = dt / SUBS;
       plane.onGround = false;
+      plane.inWater = false;
       plane.scrapeIntensity = 0;
       let springSnappedThisStep = false;
       let maxTouchdownVn = 0;
 
       for (let sub = 0; sub < SUBS; sub++) {
-        // 1. Clear & accumulate external forces on every soft-body mass node
+        // 1. External forces (including real fuel weight in wing-box stations 4..6)
         for (let i = 0; i < plane.sbNodes.length; i++) {
           const n = plane.sbNodes[i];
+          const isFuelBay = (n.station >= 4 && n.station <= 6 && n.role !== 'wheelM');
+          const effGrav = isFuelBay ? GRAVITY * fuelWeightMul : GRAVITY;
           n.fx = 0;
-          n.fy = n.mass * GRAVITY;
+          n.fy = n.mass * effGrav;
           n.stress *= 0.96;
 
           if (connMask[i] && !plane.destroyed) {
-            // Distribute drag & wind
             n.fx += n.mass * (dragAccX + windGx * 0.35);
             n.fy += n.mass * (dragAccY + windGy * 0.35);
 
-            // Concentrate lift on wing-box stations (3..7) so fuselage naturally flexes under G-load!
             if (n.station >= 3 && n.station <= 7 && n.role !== 'wheelM' && n.role !== 'wheelF') {
               const liftShare = connMass / (8 * 1.35);
               n.fx += ux * liftAcc * n.mass * liftShare;
               n.fy += uy * liftAcc * n.mass * liftShare;
             }
 
-            // Concentrate thrust on engine stations
             const isThrustNode = plane.preset.hasProp ? (n.station >= 8) : (n.station >= 4 && n.station <= 7);
             if (isThrustNode && n.role !== 'wheelF' && n.role !== 'wheelM') {
               n.fx += fx * thrustAcc * n.mass * 1.8;
               n.fy += fy * thrustAcc * n.mass * 1.8;
             }
 
-            // Apply pure pitch force couple + angular damping around core center (plane.x, plane.y)
             const rx = n.x - plane.x, ry = n.y - plane.y;
             const r2 = rx * rx + ry * ry;
             if (r2 > 9 && n.role !== 'wheelF' && n.role !== 'wheelM') {
@@ -2384,15 +2791,62 @@
               n.fy +=  rx * netAlpha * n.mass;
             }
           }
+
+          // --- HYDRODYNAMIC WATER DITCHING PHYSICS (HUDSON BAY: WATER_START..WATER_END) ---
+          if (isInWaterX(n.x) && n.y >= WATER_Y - 1) {
+            const subDepth = Math.max(0, n.y - WATER_Y + 1);
+            const isWheel = (n.role === 'wheelF' || n.role === 'wheelM');
+            if (isWheel) {
+              const wheelDeployed = (n.role === 'wheelF' ? plane.gearFrontHp > 0 : plane.gearMainHp > 0) && plane.gearDeploy > 0.5;
+              if (wheelDeployed) {
+                // Extended landing gear digs violently into water -> hydrodynamic pitch-under / gear shear!
+                n.fx -= n.vx * 18 * n.mass;
+                n.fy -= n.vy * 8 * n.mass;
+                if (Math.hypot(n.vx, n.vy) > 95) {
+                  if (n.role === 'wheelF') plane.gearFrontHp = 0; else plane.gearMainHp = 0;
+                  for (const gs of plane.gearSprings) {
+                    if ((n.role === 'wheelF' && gs.isFront) || (n.role === 'wheelM' && !gs.isFront)) gs.broken = true;
+                  }
+                  recordForensicEvent('CAPOTAJE EN AGUA', 'Entrada al agua con tren abajo causó enganche hidrodinámico');
+                  showToast('¡TREN ARRANCADO POR IMPACTO CON AGUA!');
+                }
+              }
+            } else {
+              if (connMask[i]) plane.inWater = true;
+              // Buoyancy + hydrodynamic planing lift when belly skims at shallow nose-up angle!
+              const buoyancy = Math.min(260, subDepth * 42) * n.mass;
+              const planing = (n.role === 'bot' && n.vx > 20 && plane.angle < 0.18 && plane.angle > -0.35)
+                ? Math.min(180, n.vx * 0.95) * n.mass : 0;
+              n.fy -= (buoyancy + planing);
+
+              // Water drag: gentle if skimming level, severe if nose-diving into water!
+              const noseDig = (n.station >= 8 && plane.angle > 0.22) ? 14.0 : 2.2;
+              n.fx -= n.vx * noseDig * n.mass;
+              n.fy -= n.vy * 6.5 * n.mass;
+
+              // Under-wing jet engines shear off cleanly by Fuse Pins on water contact!
+              if (sub === 0 && plane.presetKey === 'jet' && n.station >= 4 && n.station <= 6 && Math.abs(n.vx) > 45) {
+                if (plane.fusePinL) shearEngineFusePin('L', 'Amerizaje: perno fusible liberó motor izquierdo al tocar el agua');
+                if (plane.fusePinR) shearEngineFusePin('R', 'Amerizaje: perno fusible liberó motor derecho al tocar el agua');
+              }
+
+              // Water spray plumes!
+              if (sub === 0 && (Math.abs(n.vx) > 16 || Math.abs(n.vy) > 16) && Math.random() < 0.35) {
+                spawnParticle(n.x, WATER_Y - 1, n.vx * 0.25 + (Math.random() - 0.5) * 45, -22 - Math.random() * Math.min(75, Math.abs(n.vx) * 0.45), Math.random() < 0.6 ? '#e0f2fe' : '#7dd3fc', 2, 0.38, 170, 0.96, 'dirt');
+              }
+              if (sub === 0 && n.vy > 95) {
+                damageCellsNearNode(n, n.vy * 0.85, 0, -1);
+              }
+            }
+          }
         }
 
-        // Finger-drag "Mano de Dios" sandbox spring force!
+        // Finger-drag "Mano de Dios"
         if (grab.active && grab.nodeIdx >= 0 && grab.nodeIdx < plane.sbNodes.length) {
           const gn = plane.sbNodes[grab.nodeIdx];
           const gdx = grab.wx - gn.x, gdy = grab.wy - gn.y;
           gn.fx += gdx * 420 - gn.vx * 28;
           gn.fy += gdy * 420 - gn.vy * 28;
-          // Also gently pull connected core so heavy pulls don't instantly rip 1 node unless whipped hard
           for (const n of plane.sbNodes) {
             if (connMask[n.id] && n.id !== gn.id) {
               n.fx += (gdx * 55 - n.vx * 4) * n.mass;
@@ -2401,7 +2855,7 @@
           }
         }
 
-        // 2. Evaluate all Elasto-Plastic Soft-Body Springs
+        // 2. Elasto-Plastic Monocoque Soft-Body Springs
         for (let i = 0; i < plane.sbSprings.length; i++) {
           const sp = plane.sbSprings[i];
           if (sp.broken) continue;
@@ -2418,22 +2872,28 @@
           na.stress = Math.max(na.stress, absStrain * 3.2);
           nb.stress = Math.max(nb.stress, absStrain * 3.2);
 
-          // Plastic Deformation (Permanent bending / crumple zone without instant explosion!)
+          // Real sub-floor cargo ribs crush down to 42% height to absorb vertical crash impact!
           if (sp.kind !== 'gear' && absStrain > sp.yieldStrain) {
+            const minFrac = sp.kind === 'rib' ? 0.42 : 0.50;
+            const rate = sp.kind === 'rib' ? 0.48 : 0.36;
             const excess = (absStrain - sp.yieldStrain) * Math.sign(strain) * sp.origLen;
-            sp.restLen = Math.max(sp.origLen * 0.48, Math.min(sp.origLen * 1.38, sp.restLen + excess * 0.35));
-            na.dent = Math.min(1, na.dent + absStrain * 0.08);
-            nb.dent = Math.min(1, nb.dent + absStrain * 0.08);
+            sp.restLen = Math.max(sp.origLen * minFrac, Math.min(sp.origLen * 1.35, sp.restLen + excess * rate));
+            na.dent = Math.min(1, na.dent + absStrain * 0.09);
+            nb.dent = Math.min(1, nb.dent + absStrain * 0.09);
           }
 
-          // Structural Fracture when exceeding breakStrain!
-          const fireWeak = (na.fire > 0.2 || nb.fire > 0.2) ? 0.65 : 1.0;
+          const fireWeak = (na.fire > 0.2 || nb.fire > 0.2) ? 0.62 : 1.0;
           if (sp.canBreak && absStrain > sp.breakStrain * fireWeak) {
             sp.broken = true;
             springSnappedThisStep = true;
             if (sp.kind === 'gear') {
               if (sp.isFront) plane.gearFrontHp = 0;
               else plane.gearMainHp = 0;
+            } else {
+              const stAvg = (na.station + nb.station) * 0.5;
+              if (stAvg >= 6.5) recordForensicEvent('FRACTURA CABINA', 'Ruptura circunferencial delante del ala (Bay 7 / Sección delantera)');
+              else if (stAvg <= 2.5) recordForensicEvent('FRACTURA DE COLA', 'Separación de cono de cola tras impacto trasero (Bay 2)');
+              else recordForensicEvent('RUPTURA CAJA CENTRAL', 'Colapso estructural de caja central y tanques integrales');
             }
             continue;
           }
@@ -2448,18 +2908,17 @@
           nb.fy -= ny * force;
         }
 
-        // 3. Anti-inversion guard on intact fuselage bays so violent 500KT crashes buckle instead of flipping inside-out
+        // 3. Anti-inversion guard
         for (const b of plane.bays) {
           if (plane.sbSprings[b.springs[0]].broken || plane.sbSprings[b.springs[1]].broken) continue;
           const nTL = plane.sbNodes[b.tl], nTR = plane.sbNodes[b.tr];
           const nBL = plane.sbNodes[b.bl], nBR = plane.sbNodes[b.br];
           const ex = nTR.x - nTL.x, ey = nTR.y - nTL.y;
           const eLen = Math.hypot(ex, ey) || 1;
-          // Downward normal to top edge
           const dnx = -ey / eLen, dny = ex / eLen;
           const hL = (nBL.x - nTL.x) * dnx + (nBL.y - nTL.y) * dny;
           const hR = (nBR.x - nTR.x) * dnx + (nBR.y - nTR.y) * dny;
-          const minH = 1.6;
+          const minH = 1.45;
           if (hL < minH) {
             const push = (minH - hL) * 0.5;
             nBL.x += dnx * push; nBL.y += dny * push;
@@ -2472,13 +2931,12 @@
           }
         }
 
-        // 4. Symplectic Euler Integration & Terrain / Destructible Building Collision per Mass Node
+        // 4. Integration & Inelastic Aluminum-to-Terrain Contact
         for (let i = 0; i < plane.sbNodes.length; i++) {
           const n = plane.sbNodes[i];
           n.vx += (n.fx / n.mass) * sdt;
           n.vy += (n.fy / n.mass) * sdt;
 
-          // Safety velocity cap
           const spSq = n.vx * n.vx + n.vy * n.vy;
           if (spSq > 650 * 650) {
             const sc = 650 / Math.sqrt(spSq);
@@ -2494,12 +2952,12 @@
             if (!wheelOk) continue;
           }
 
-          // Prop strike check on Turbo-STOL nose node!
           if (plane.preset.hasProp && !plane.propBent && i === plane.botIds[10]) {
             if (n.y + 4 > getTerrainY(n.x + 4)) {
               plane.propBent = true;
               spawnSparks(n.x + 4, n.y, 14, 110);
               audio.playSnap();
+              recordForensicEvent('PROP STRIKE', 'Impacto de puntas de hélice contra la pista');
               showToast('¡HÉLICE DOBLADA CONTRA EL SUELO!');
             }
           }
@@ -2523,31 +2981,32 @@
 
             if (isWheel) {
               if (vn > maxTouchdownVn) maxTouchdownVn = vn;
-              // Hard slam shears landing gear struts!
-              if (vn > 152) {
+              if (vn > 148) {
                 if (n.role === 'wheelF') plane.gearFrontHp = 0;
                 else plane.gearMainHp = 0;
                 for (const gs of plane.gearSprings) {
                   if ((n.role === 'wheelF' && gs.isFront) || (n.role === 'wheelM' && !gs.isFront)) gs.broken = true;
                 }
                 spawnSparks(n.x, ty, 14, 115);
+                addGroundScar(n.x, ty, 'gouge', 6);
                 audio.playSnap();
                 vibrate(45);
+                recordForensicEvent('COLAPSO DE TREN', `Tasa vertical excesiva (${(vn * 0.08).toFixed(1)} m/s) fracturó el tren`, totalSpeed * 1.45, (vn * 0.08).toFixed(1));
                 showToast('¡COLAPSO DE TREN POR IMPACTO FUERTE!');
                 continue;
               }
               if (vn > 0) {
-                const rest = vn > 65 ? 0.14 : 0.0;
+                const rest = vn > 75 ? 0.08 : 0.0;
                 n.vx += nx * vn * (1 + rest);
                 n.vy += ny * vn * (1 + rest);
-                if (vn > 28 && sub === 0) {
+                if (vn > 26 && sub === 0) {
                   spawnSmoke(n.x, ty - 1, false, 2, n.vx * 0.2, -8);
+                  if (isOnRunwayX(n.x)) addGroundScar(n.x, ty, 'skid', 5);
                   audio.playImpact(vn / 170);
                 }
               }
-              // Wheel rolling + braking friction
               const braking = rawThr < -0.15;
-              const fric = braking ? 3.2 : 0.14;
+              const fric = braking ? 3.5 : 0.14;
               n.vx -= txTan * vt * Math.min(1, fric * sdt);
               n.vy -= tyTan * vt * Math.min(1, fric * sdt);
               if (Math.abs(vt) < 0.9 && plane.throttle < 0.02 && Math.abs(slope) < 0.02) {
@@ -2555,21 +3014,32 @@
               }
               if (braking && Math.abs(vt) > 25 && Math.random() < sdt * 16) {
                 spawnSmoke(n.x, ty - 1, false, 2, n.vx * 0.15, -10);
+                if (isOnRunwayX(n.x)) addGroundScar(n.x, ty, 'skid', 5);
               }
             } else {
-              // Airframe structural soft-body node hitting terrain!
-              if (vn > 18) {
-                const rest = vn > 135 ? 0.22 : 0.10;
+              // REALISTIC INELASTIC ALUMINUM CRUSH (restitution ~ 0.03, NO rubbery bouncing!)
+              if (vn > 16) {
+                const rest = 0.03;
                 n.vx += nx * vn * (1 + rest);
                 n.vy += ny * vn * (1 + rest);
+                if (sub === 0) addGroundScar(n.x, ty, isOnRunwayX(n.x) ? 'gouge' : 'crater', 7);
+
+                // Belly impact on under-wing jet pods shears Fuse Pins cleanly forward!
+                if (plane.presetKey === 'jet' && n.station >= 4 && n.station <= 6 && (vn > 28 || Math.abs(vt) > 40)) {
+                  if (plane.fusePinL) shearEngineFusePin('L', 'Aterrizaje de barriga: perno fusible desprendió motor izquierdo');
+                  if (plane.fusePinR) shearEngineFusePin('R', 'Aterrizaje de barriga: perno fusible desprendió motor derecho');
+                }
+
                 damageCellsNearNode(n, vn, nx, ny);
               }
-              // Metallic belly/nose sliding friction & sparks
-              const slideFric = Math.min(1, 3.8 * sdt);
+              const slideFric = Math.min(1, 4.2 * sdt);
               n.vx -= txTan * vt * slideFric;
               n.vy -= tyTan * vt * slideFric;
-              if (Math.abs(vt) > 18) {
+              if (Math.abs(vt) > 16) {
                 plane.scrapeIntensity = Math.max(plane.scrapeIntensity, Math.min(1, Math.abs(vt) / 150));
+                if (sub === 0 && Math.random() < 0.45) {
+                  addGroundScar(n.x, ty, isOnRunwayX(n.x) ? 'gouge' : 'crater', 5);
+                }
                 if (Math.random() < sdt * 14) {
                   spawnSparks(n.x, ty - 1, 1, 45 + Math.abs(vt) * 0.3);
                   if (!isOnRunwayX(n.x)) spawnDirt(n.x, ty, 1, n.vx);
@@ -2580,10 +3050,32 @@
         }
       }
 
-      // Track airborne state & score landings!
-      if (!plane.onGround && altM > 14) {
+      // Update live Forensic Black-Box metrics (sub-floor crush % & cockpit survival %)
+      let ribCrushSum = 0, ribCount = 0;
+      for (const sp of plane.sbSprings) {
+        if (sp.kind === 'rib') {
+          ribCount++;
+          ribCrushSum += sp.broken ? 1 : Math.max(0, (sp.origLen - sp.restLen) / (sp.origLen * 0.58));
+        }
+      }
+      plane.fdr.subfloorCrush = Math.min(100, Math.round((ribCrushSum / Math.max(1, ribCount)) * 100));
+      const cpCells = plane.cells.filter(c => c.zone === 'cockpit' || c.zone === 'fuselage');
+      let cpHp = 0;
+      for (const c of cpCells) if (c.intact) cpHp += Math.max(0, c.hp / c.maxHp) * (1 - c.fire * 0.6);
+      plane.fdr.cabinSurv = Math.round((cpHp / Math.max(1, cpCells.length)) * 100);
+
+      // Score Landings & Water Ditchings!
+      if (!plane.onGround && !plane.inWater && altM > 14) {
         plane.wasAirborne = true;
         plane.peakAltM = Math.max(plane.peakAltM, altM);
+        if (plane.fdr.status.startsWith('EN PISTA')) plane.fdr.status = 'EN VUELO';
+      } else if (plane.inWater && plane.wasAirborne && !plane.destroyed) {
+        if (totalSpeed < 35) {
+          plane.wasAirborne = false;
+          plane.peakAltM = 0;
+          recordForensicEvent('AMERIZAJE EXITOSO', 'Amerizaje controlado tipo Hudson — casco flotando con cabina a salvo');
+          showToast('★ ¡AMERIZAJE EXITOSO ESTILO HUDSON!');
+        }
       } else if (plane.onGround && plane.wasAirborne && plane.peakAltM > 14 && !plane.destroyed) {
         plane.wasAirborne = false;
         plane.peakAltM = 0;
@@ -2591,15 +3083,19 @@
         const onRw = isOnRunwayX(plane.x);
         const gearOk = plane.gearDeploy > 0.6 && (plane.gearFrontHp > 0 || plane.gearMainHp > 0);
         if (!gearOk) {
-          showToast('⚠ ATERRIZAJE DE BARRIGA SOFT-BODY');
+          recordForensicEvent('ATERRIZAJE DE BARRIGA', 'Derrape sobre sub-suelo de aluminio con absorción plástica', totalSpeed * 1.45, sinkMs);
+          showToast('⚠ ATERRIZAJE DE BARRIGA — DERRAPE METÁLICO');
         } else if (maxTouchdownVn < 28) {
+          recordForensicEvent('ATERRIZAJE SUAVE', `Toque limpio en ${onRw ? 'pista' : 'campo'} (${sinkMs} m/s)`, totalSpeed * 1.45, sinkMs);
           showToast((onRw ? '★ MANTEQUILLA EN PISTA (' : '★ SUAVE EN CAMPO (') + sinkMs + ' M/S)');
           vibrate(15);
         } else if (maxTouchdownVn < 75) {
+          recordForensicEvent('ATERRIZAJE FIRME', `Absorbido por amortiguadores oleo-neumáticos (${sinkMs} m/s)`, totalSpeed * 1.45, sinkMs);
           showToast('✓ ATERRIZAJE COMPLETADO (' + sinkMs + ' M/S)');
           vibrate(25);
         } else {
-          showToast('⚠ ATERRIZAJE DURO — REVISA LA ESTRUCTURA');
+          recordForensicEvent('IMPACTO DURO', `Deformación plástica en sub-suelo (${sinkMs} m/s)`, totalSpeed * 1.45, sinkMs);
+          showToast('⚠ ATERRIZAJE DURO — REVISA LA CAJA NEGRA');
           vibrate([30, 20, 35]);
         }
       }
@@ -2609,18 +3105,15 @@
         recomputeAeroStats();
       }
 
-      // --- COLLIDE WITH DESTRUCTIBLE CRASH TOWERS, BALLOONS, RINGS & PROPS ---
       stepWorldInteractions(dt, totalSpeed);
-
-      // --- UPDATE DEBRIS, PARTICLES & CAMERA ---
       stepDebrisAndFX(dt);
 
-      // Mobile-aware camera framing: in Portrait, frame plane higher above bottom touch controls!
       const maxLeadX = isPortrait ? 34 : 88;
       const leadX = Math.max(-maxLeadX * 0.8, Math.min(maxLeadX, plane.vx * (isPortrait ? 0.18 : 0.32)));
       const leadY = Math.max(-40, Math.min(40, plane.vy * 0.20));
       const groundClearFrac = isPortrait ? 0.13 : 0.23;
-      const minGroundCamY = getTerrainY(plane.x) - VH * (0.5 - (0.5 - groundClearFrac)) + (isPortrait ? 26 : 0);
+      const surfBaseY = isInWaterX(plane.x) ? WATER_Y : getTerrainY(plane.x);
+      const minGroundCamY = surfBaseY - VH * groundClearFrac + (isPortrait ? 26 : 0);
       const portraitOffset = isPortrait ? 24 : -10;
       const targetCamX = plane.x + leadX;
       const targetCamY = Math.min(minGroundCamY, plane.y + leadY + portraitOffset);
@@ -2629,11 +3122,11 @@
       cam.y += (targetCamY - cam.y) * Math.min(1, dt * 6.5);
       cam.shake = Math.max(0, cam.shake - dt * 18);
 
-      const sputtering = (plane.faults.engine && enginePower > 0) || anyFire;
+      const sputtering = (plane.faults.engine && enginePower > 0) || anyFire || plane.engSurgeL > 0 || plane.engSurgeR > 0;
       audio.updateContinuous(plane.throttle, enginePower, turboOn, totalSpeed, plane.scrapeIntensity, sputtering, plane.preset.enginePitch);
     }
 
-    // Apply local pixel-cell denting or shattering when a soft-body node impacts terrain/obstacles
+    // Realistic Localized Crash Damage: Nose & Tail crumple/shear WITHOUT exploding; ONLY Wet-Wing / Center Fuel Box ruptures ignite Jet-A1!
     function damageCellsNearNode(sbNode, impactVn, nx, ny) {
       const s = sbNode.station;
       const ca = Math.cos(-plane.angle), sa = Math.sin(-plane.angle);
@@ -2641,56 +3134,93 @@
       const localNy = nx * sa + ny * ca;
 
       let fractured = false;
-      const severity = Math.max(0, (impactVn - 20) / 105);
+      const severity = Math.max(0, (impactVn - 18) / 105);
+      const isFuelSection = (s >= 3 && s <= 6); // Center wing box & wet-wing roots!
+      const spdKt = Math.hypot(plane.vx, plane.vy) * 1.45;
+      const sinkMs = (impactVn * 0.08).toFixed(1);
+
+      if (impactVn > 55) {
+        if (s >= 8) recordForensicEvent('IMPACTO DE NARIZ', `Aplastamiento frontal de radomo/cabina (${Math.round(spdKt)} KT)`, spdKt, sinkMs);
+        else if (s <= 2) recordForensicEvent('TAILSTRIKE SEVERO', `Impacto de cono de cola contra superficie (${sinkMs} m/s)`, spdKt, sinkMs);
+        else recordForensicEvent('IMPACTO ESTRUCTURAL', `Pandeo de bodega inferior y sección central (${sinkMs} m/s)`, spdKt, sinkMs);
+      }
 
       for (const c of plane.cells) {
         if (!c.intact) continue;
         if (Math.abs(c.bayIdx - s) > 1) continue;
-        // Match top vs bottom side of fuselage
         if (sbNode.role === 'bot' && c.ry < -0.3) continue;
         if (sbNode.role === 'top' && c.ry > 0.4) continue;
 
-        if (impactVn < 128) {
-          // Soft-body plastic denting without instant explosion!
-          const dent = Math.min(0.55, severity * 0.42);
-          c.dx = Math.max(-1.1, Math.min(1.1, c.dx + localNx * dent));
-          c.dy = Math.max(-1.1, Math.min(1.1, c.dy + localNy * dent));
-          c.crushed = Math.min(1, c.crushed + severity * 0.45);
-          c.hp -= severity * 26;
+        if (impactVn < 130) {
+          const dent = Math.min(0.60, severity * 0.45);
+          c.dx = Math.max(-1.15, Math.min(1.15, c.dx + localNx * dent));
+          c.dy = Math.max(-1.15, Math.min(1.15, c.dy + localNy * dent));
+          c.crushed = Math.min(1, c.crushed + severity * 0.48);
+          c.hp -= severity * 25;
           if (c.hp <= 0) {
-            breakCell(c, 0, -12, 45 + impactVn * 0.3, sbNode.x, sbNode.y);
+            breakCell(c, 0, -10, 38 + impactVn * 0.25, sbNode.x, sbNode.y);
             fractured = true;
           }
         } else {
-          // High-energy crash: shatter, fire & shockwave
-          const violent = impactVn > 195;
-          c.hp -= 55 + (impactVn - 110) * 0.65;
-          c.crushed = Math.min(1, c.crushed + 0.7);
-          if (violent && Math.random() < 0.35) c.fire = Math.max(c.fire, 0.85);
+          const violent = impactVn > 185;
+          c.hp -= 52 + (impactVn - 110) * 0.65;
+          c.crushed = Math.min(1, c.crushed + 0.72);
+          // Fire ONLY ignites in fuel-bearing wing/center cells when fuel > 8%!
+          if (violent && isFuelSection && plane.fuel > 0.08 && (c.zone.startsWith('wing') || c.zone === 'fuselage') && Math.random() < 0.42) {
+            c.fire = Math.max(c.fire, 0.9);
+          }
           if (c.hp <= 0) {
-            c.char = Math.min(1, c.char + 0.45);
-            breakCell(c, 0, -22, 75 + impactVn * 0.4, sbNode.x, sbNode.y);
+            c.char = isFuelSection && plane.fuel > 0.08 ? Math.min(1, c.char + 0.5) : c.char;
+            breakCell(c, 0, -18, 65 + impactVn * 0.35, sbNode.x, sbNode.y);
             fractured = true;
           }
         }
       }
 
-      if (impactVn > 190) {
-        spawnExplosion(sbNode.x, sbNode.y, 24 + Math.min(22, (impactVn - 180) * 0.15), impactVn > 265);
-      } else if (severity > 0.22) {
-        spawnSparks(sbNode.x, sbNode.y, Math.min(10, Math.ceil(severity * 7)), 60 + impactVn * 0.4);
-        cam.shake = Math.max(cam.shake, Math.min(5, severity * 3.2));
-        audio.playImpact(Math.min(1.1, severity * 0.8));
+      if (impactVn > 155 && isFuelSection && plane.fuel > 0.08) {
+        plane.tankRupturedL = true;
+        plane.tankRupturedR = true;
+        spawnFuelDeflagration(sbNode.x, sbNode.y, plane.fuel);
+        recordForensicEvent('DEFLAGRACIÓN JET-A1', `Ruptura de tanque central/alar e ignición de queroseno en pista (${Math.round(spdKt)} KT)`, spdKt, sinkMs);
+      } else if (severity > 0.20) {
+        spawnSparks(sbNode.x, sbNode.y, Math.min(12, Math.ceil(severity * 8)), 60 + impactVn * 0.38);
+        if (!isOnRunwayX(sbNode.x) && !isInWaterX(sbNode.x)) spawnDirt(sbNode.x, sbNode.y, 5, plane.vx);
+        cam.shake = Math.max(cam.shake, Math.min(6, severity * 3.4));
+        audio.playImpact(Math.min(1.2, severity * 0.85));
         if (severity > 0.5) vibrate(25);
       }
 
       if (fractured) {
-        detachDisconnectedComponents(sbNode.x, sbNode.y, 65);
+        detachDisconnectedComponents(sbNode.x, sbNode.y, 55);
         recomputeAeroStats();
       }
     }
 
     function stepWorldInteractions(dt, totalSpeed) {
+      // Update persistent burning Jet-A1 ground fire pools
+      const windDrift = currentWeather === 'storm' ? -22 : -5;
+      for (let i = groundFires.length - 1; i >= 0; i--) {
+        const gf = groundFires[i];
+        gf.life -= dt;
+        if (gf.life <= 0) { groundFires.splice(i, 1); continue; }
+        if (Math.random() < dt * 18 * gf.intensity) {
+          spawnFire(gf.x + (Math.random() - 0.5) * 10, gf.y - 1, windDrift, -18 - Math.random() * 20);
+        }
+        if (Math.random() < dt * 9 * gf.intensity) {
+          spawnSmoke(gf.x + (Math.random() - 0.5) * 8, gf.y - 4, true, 4, windDrift * 1.2, -22);
+        }
+      }
+
+      // Animated Bird Flocks -> real Bird Strike ingestion on contact!
+      for (const bf of birdFlocks) {
+        bf.x += bf.vx * dt;
+        if (bf.x < -300) bf.x = 6400;
+        if (!bf.hit && plane.intactCells > 8 && Math.hypot(bf.x - plane.x, bf.y - plane.y) < 26) {
+          bf.hit = true;
+          triggerFault('bird_strike');
+        }
+      }
+
       // Runway cones & barrels
       for (const p of props) {
         if (!p.hit && plane.intactCells > 5 && Math.abs(p.x - plane.x) < 26 && Math.abs(p.y - plane.y) < 17 && totalSpeed > 18) {
@@ -2708,16 +3238,15 @@
         }
       }
 
-      // Destructible Crash-Test Brick Towers (real soft-body collision impulse!)
+      // Destructible Crash-Test Brick Towers
       for (const b of crashBlocks) {
         if (Math.abs(b.x - plane.x) < 42 && Math.abs(b.y - plane.y) < 36 && plane.intactCells > 5) {
           for (const n of plane.sbNodes) {
             if (Math.abs(n.x - b.x) < 9 && Math.abs(n.y - b.y) < 9) {
               b.awake = true;
-              const impX = n.vx * 0.55 + (Math.random() - 0.5) * 50;
-              const impY = n.vy * 0.45 - 35 - Math.random() * 40;
-              b.vx = impX; b.vy = impY; b.omega = (Math.random() - 0.5) * 14;
-              // Reaction impulse back into the soft-body node (crumples nose/fuselage!)
+              b.vx = n.vx * 0.55 + (Math.random() - 0.5) * 50;
+              b.vy = n.vy * 0.45 - 35 - Math.random() * 40;
+              b.omega = (Math.random() - 0.5) * 14;
               const relSpeed = Math.hypot(n.vx, n.vy);
               n.vx *= 0.72;
               n.vy *= 0.78;
@@ -2735,7 +3264,7 @@
           const ty = getTerrainY(b.x) - 4;
           if (b.y > ty) {
             b.y = ty;
-            b.vy *= -0.32;
+            b.vy *= -0.25;
             b.vx *= 0.74;
             b.omega *= 0.7;
           }
@@ -3093,6 +3622,21 @@
         ctx.fillRect(sx - 3, sy + 10, 6, 4);
       }
 
+      // Animated Pixel Bird Flocks (V-formation flapping wings)
+      for (const bf of birdFlocks) {
+        if (bf.hit) continue;
+        const bx = (bf.x - ox) | 0, by = (bf.y - oy) | 0;
+        if (bx < -40 || bx > VW + 40 || by < -40 || by > VH + 40) continue;
+        ctx.fillStyle = currentWeather === 'night' ? '#94a3b8' : '#1e293b';
+        for (let i = 0; i < bf.count; i++) {
+          const oxB = i * 5, oyB = ((i % 2 === 0 ? 1 : -1) * (i * 2));
+          const flap = Math.sin(simTime * 15 + i * 1.4) > 0 ? -1 : 1;
+          ctx.fillRect(bx + oxB, by + oyB, 2, 1);
+          ctx.fillRect(bx + oxB - 1, by + oyB + flap, 1, 1);
+          ctx.fillRect(bx + oxB + 2, by + oyB + flap, 1, 1);
+        }
+      }
+
       // Cones & Barrels
       for (const p of props) {
         const sx = (p.x - ox) | 0, sy = (p.y - oy) | 0;
@@ -3124,6 +3668,27 @@
       for (let sx = 0; sx < VW; sx += colW) {
         const wx = ox + sx;
         const sy = (getTerrainY(wx) - oy) | 0;
+
+        // Render Hudson-style Water Bay (translucent 16-bit water + animated wave crests)
+        if (isInWaterX(wx)) {
+          const wy = Math.round(WATER_Y + Math.sin(wx * 0.06 + simTime * 4.2) * 1.2 - oy);
+          if (wy < VH) {
+            ctx.fillStyle = currentWeather === 'night' ? '#0c4a6e' : '#0284c7';
+            ctx.fillRect(sx, wy, colW, Math.max(0, VH - wy));
+            ctx.fillStyle = currentWeather === 'night' ? '#38bdf8' : '#7dd3fc';
+            ctx.fillRect(sx, wy, colW, 2);
+            if (((Math.floor(wx / 6) + Math.floor(simTime * 3)) % 5) === 0) {
+              ctx.fillStyle = '#e0f2fe';
+              ctx.fillRect(sx, wy, 2, 1);
+            }
+          }
+          if (sy <= VH) {
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(sx, sy, colW, VH - sy);
+          }
+          continue;
+        }
+
         if (sy > VH) continue;
 
         if (isOnRunwayX(wx)) {
@@ -3166,6 +3731,7 @@
           if (((ix * 13) & 15) === 0) { ctx.fillStyle = '#a87c54'; ctx.fillRect(sx, sy + 24 + ((ix * 3) & 15), 2, 2); }
 
           const farFromRw = Math.abs(wx - RW1_START) > 35 && Math.abs(wx - RW1_END) > 35 &&
+                            Math.abs(wx - WATER_START) > 25 && Math.abs(wx - WATER_END) > 25 &&
                             Math.abs(wx - RW2_START) > 35 && Math.abs(wx - RW2_END) > 35;
           if (((ix % 27) + 27) % 27 === 0 && farFromRw) {
             ctx.fillStyle = '#141013'; ctx.fillRect(sx - 1, sy - 7, 4, 7);
@@ -3176,6 +3742,37 @@
             ctx.fillStyle = cGrass1; ctx.fillRect(sx - 1, sy - 18, 3, 3);
           }
         }
+      }
+
+      // Draw Persistent Forensic Ground Scars (rubber skid marks, metal gouges & earth trenches)
+      for (const sc of groundScars) {
+        const sx = Math.round(sc.x - ox), sy = Math.round(sc.y - oy);
+        if (sx < -12 || sx > VW + 12 || sy < -12 || sy > VH + 12) continue;
+        if (sc.kind === 'skid') {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(sx - 2, sy + 1, sc.w, 2);
+        } else if (sc.kind === 'gouge') {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(sx - 3, sy, sc.w, 3);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(sx - 2, sy + 1, 2, 1);
+        } else {
+          ctx.fillStyle = '#3f2318';
+          ctx.fillRect(sx - 3, sy, sc.w + 1, 4);
+        }
+      }
+
+      // Draw Burning Jet-A1 Kerosene Pools on runway / ground / water
+      for (const gf of groundFires) {
+        const sx = Math.round(gf.x - ox), sy = Math.round(gf.y - oy);
+        if (sx < -16 || sx > VW + 16 || sy < -16 || sy > VH + 16) continue;
+        const flk = ((simTime * 20 + gf.x) | 0) % 3;
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(sx - 6, sy, 12, 2);
+        ctx.fillStyle = flk === 0 ? '#fef08a' : '#f97316';
+        ctx.fillRect(sx - 5, sy - 2 - flk, 10, 3 + flk);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(sx - 3, sy - 4 - flk, 6, 3);
       }
     }
 
@@ -3454,19 +4051,34 @@
     const hudSpd = document.getElementById('hud-spd');
     const hudAlt = document.getElementById('hud-alt');
     const hudG = document.getElementById('hud-g');
+    const hudFuel = document.getElementById('hud-fuel');
     const hudHpBar = document.getElementById('hud-hp-bar');
     const hudHpTxt = document.getElementById('hud-hp-txt');
     const badgeView = document.getElementById('badge-view');
     const badgeGear = document.getElementById('badge-gear');
     const badgeWarn = document.getElementById('badge-warn');
     const faultPanel = document.getElementById('fault-panel');
+    const fdrCard = document.getElementById('fdr-card');
+    const btnFdr = document.getElementById('btn-fdr');
+    const btnFdrClose = document.getElementById('btn-fdr-close');
     const btnFaults = document.getElementById('btn-faults');
     const btnReset = document.getElementById('btn-reset');
     const btnMute = document.getElementById('btn-mute');
     const btnSlo = document.getElementById('btn-slo');
     const btnMesh = document.getElementById('btn-mesh');
     const btnFs = document.getElementById('btn-fs');
+    const btnFlap = document.getElementById('btn-flap');
+    const btnDump = document.getElementById('btn-dump');
     const toastEl = document.getElementById('toast');
+
+    const fdrStatus = document.getElementById('fdr-status');
+    const fdrVel = document.getElementById('fdr-vel');
+    const fdrPeakG = document.getElementById('fdr-peakg');
+    const fdrCrush = document.getElementById('fdr-crush');
+    const fdrFuse = document.getElementById('fdr-fuse');
+    const fdrTanks = document.getElementById('fdr-tanks');
+    const fdrSurv = document.getElementById('fdr-surv');
+    const fdrCause = document.getElementById('fdr-cause');
 
     const thrQuad = document.getElementById('throttle-quad');
     const thrFill = document.getElementById('thr-fill');
@@ -3495,8 +4107,10 @@
       badgeGear.textContent = !gearIntact ? 'TREN: ROTO' : (plane.gearDown ? 'TREN: ABAJO' : 'TREN: ARRIBA');
 
       const warns = [];
-      if (plane.faults.engine || (plane.engLeftRatio + plane.engRightRatio < 1.5)) warns.push('MOT');
+      if (plane.stalling) warns.push('STALL');
+      if (plane.faults.engine || plane.engSurgeL > 0 || plane.engSurgeR > 0 || (plane.engLeftRatio + plane.engRightRatio < 1.5)) warns.push('MOT');
       if (plane.faults.wing_fire || plane.cells.some(c => c.intact && c.fire > 0.2)) warns.push('FUEGO');
+      if (plane.tankRupturedL || plane.tankRupturedR) warns.push('FUGA');
       if (plane.faults.tail_loss || plane.tailRatio < 0.35) warns.push('COLA');
       if (plane.faults.hydraulic) warns.push('HIDR');
       if (plane.faults.electric) warns.push('ELEC');
@@ -3510,6 +4124,25 @@
       document.querySelectorAll('.fault-btn').forEach(btn => {
         btn.classList.toggle('triggered', !!plane.faults[btn.dataset.fault]);
       });
+    }
+
+    function updateFdrCardUI() {
+      if (!plane || !fdrCard.classList.contains('open')) return;
+      const f = plane.fdr;
+      fdrStatus.textContent = f.status;
+      fdrVel.textContent = `${f.impactKt} KT / ${Number(f.impactSinkMs).toFixed(1)} M/S`;
+      fdrPeakG.textContent = `${f.peakG}G`;
+      fdrCrush.textContent = `${f.subfloorCrush}% APLASTADO`;
+      const pins = (plane.fusePinL ? 1 : 0) + (plane.fusePinR ? 1 : 0);
+      fdrFuse.textContent = pins === 2 ? 'INTACTOS (2/2)' : `CORTADOS (${2 - pins}/2 DESPRENDIDOS)`;
+      fdrFuse.style.color = pins === 2 ? '#4ade80' : '#fb923c';
+      const leak = plane.tankRupturedL || plane.tankRupturedR;
+      fdrTanks.textContent = !leak ? `SELLADOS (${Math.round(plane.fuel * 100)}%)` : (plane.fuel > 0.08 ? 'DESGARRADOS (FUGA JET-A1)' : 'VACÍOS / QUEMADOS');
+      fdrTanks.style.color = !leak ? '#4ade80' : '#f87171';
+      const sv = f.cabinSurv;
+      fdrSurv.textContent = sv > 75 ? `${sv}% ALTA` : (sv > 38 ? `${sv}% MEDIA` : `${sv}% CRÍTICA`);
+      fdrSurv.style.color = sv > 75 ? '#4ade80' : (sv > 38 ? '#facc15' : '#ef4444');
+      fdrCause.textContent = f.cause;
     }
 
     let hudTick = 0;
@@ -3530,15 +4163,19 @@
       const speedKt = Math.round(Math.hypot(plane.vx, plane.vy) * 1.45);
       const altM = Math.max(0, Math.round((RUNWAY_Y - plane.y - 10.8) * 0.45));
       const hp = plane.integrity;
+      const fuelPct = Math.round(plane.fuel * 100);
 
       hudSpd.textContent = speedKt + ' KT';
       hudAlt.textContent = altM + ' M';
       hudG.textContent = plane.gForce.toFixed(1) + 'G';
       hudG.style.color = Math.abs(plane.gForce) > 4.5 ? '#f87171' : (Math.abs(plane.gForce) > 2.5 ? '#facc15' : '#ffffff');
+      hudFuel.textContent = fuelPct + '%';
+      hudFuel.style.color = (plane.tankRupturedL || plane.tankRupturedR) ? '#f87171' : (fuelPct < 20 ? '#facc15' : '#ffffff');
       hudHpTxt.textContent = hp + '%';
       hudHpBar.style.width = hp + '%';
       hudHpBar.style.backgroundColor = hp > 65 ? '#4ade80' : (hp > 35 ? '#facc15' : '#ef4444');
       updateBadgesUI();
+      updateFdrCardUI();
     }
 
     // --- 1. VIRTUAL D-PAD / THUMB STICK ---
@@ -3583,7 +4220,7 @@
     dpadZone.addEventListener('pointerup', (e) => { if (e.pointerId === dpadPointerId) releaseDpad(); });
     dpadZone.addEventListener('pointercancel', (e) => { if (e.pointerId === dpadPointerId) releaseDpad(); });
 
-    // --- 2. DEDICATED TACTILE THROTTLE SLIDER (POT 0% - 100%) ---
+    // --- 2. DEDICATED TACTILE THROTTLE SLIDER + FLAPS + FUEL DUMP ---
     let thrPointerId = null;
     function setThrottleFromPointer(clientY) {
       const track = document.getElementById('thr-track').getBoundingClientRect();
@@ -3608,6 +4245,47 @@
     thrQuad.addEventListener('pointerup', releaseThr);
     thrQuad.addEventListener('pointercancel', releaseThr);
 
+    function cycleFlaps() {
+      audio.unlock();
+      if (plane.flapJammed) {
+        audio.playAlarm();
+        showToast('FLAPS TRABADOS POR SOBREVELOCIDAD');
+        return;
+      }
+      audio.playClick(580);
+      vibrate(10);
+      plane.flapStep = (plane.flapStep + 1) % 3;
+      const deg = plane.flapStep === 0 ? '0°' : (plane.flapStep === 1 ? '20°' : '40°');
+      btnFlap.innerHTML = 'FLAP<br>' + deg;
+      btnFlap.classList.toggle('on', plane.flapStep > 0);
+      showToast('FLAPS DE ATERRIZAJE: ' + deg);
+    }
+
+    function toggleFuelDump() {
+      audio.unlock();
+      if (plane.fuel <= 0.11) {
+        showToast('COMBUSTIBLE EN RESERVA MÍNIMA');
+        return;
+      }
+      audio.playClick(640);
+      vibrate(12);
+      plane.fuelDumping = !plane.fuelDumping;
+      btnDump.classList.toggle('dumping', plane.fuelDumping);
+      showToast(plane.fuelDumping ? '⛽ VACIANDO COMBUSTIBLE (MENOS PESO Y FUEGO)' : '⛽ VACIADO DE COMBUSTIBLE DETENIDO');
+    }
+
+    function toggleFdrCard() {
+      audio.unlock();
+      audio.playClick(610);
+      const isOpen = fdrCard.classList.toggle('open');
+      if (isOpen) updateFdrCardUI();
+    }
+
+    btnFlap.addEventListener('pointerdown', (e) => { e.preventDefault(); cycleFlaps(); });
+    btnDump.addEventListener('pointerdown', (e) => { e.preventDefault(); toggleFuelDump(); });
+    btnFdr.addEventListener('click', toggleFdrCard);
+    btnFdrClose.addEventListener('click', () => fdrCard.classList.remove('open'));
+
     // --- 3. DIRECT CANVAS TOUCH-GRAB SANDBOX ("MANO DE DIOS") ---
     function screenToWorld(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -3618,13 +4296,11 @@
 
     canvas.addEventListener('pointerdown', (e) => {
       audio.unlock();
-      // Close menu if open when tapping canvas
       if (faultPanel.classList.contains('open')) {
         faultPanel.classList.remove('open');
         btnFaults.classList.remove('open');
       }
       const { wx, wy } = screenToWorld(e.clientX, e.clientY);
-      // Find closest soft-body node within 44 virtual px
       let bestIdx = -1, bestDist = 44;
       for (let i = 0; i < plane.sbNodes.length; i++) {
         const n = plane.sbNodes[i];
@@ -3799,6 +4475,9 @@
       if (e.repeat) return;
       if (e.code === 'KeyV' || e.code === 'Space') cycleView();
       else if (e.code === 'KeyG') toggleGear();
+      else if (e.code === 'KeyC') cycleFlaps();
+      else if (e.code === 'KeyU') toggleFuelDump();
+      else if (e.code === 'KeyB') toggleFdrCard();
       else if (e.code === 'KeyX') toggleMesh();
       else if (e.code === 'KeyR') { audio.playClick(820); resetPlane(); }
       else if (e.code === 'KeyE' || e.code === 'KeyF') {
@@ -3816,9 +4495,15 @@
     // 10. MAIN LOOP
     // =========================================================================
     resetPlane();
-    let lastTime = performance.now();
+    let lastTime = null;
     function loop(now) {
-      const rawDt = Math.min(0.04, (now - lastTime) / 1000);
+      if (lastTime === null) {
+        lastTime = now;
+        render();
+        requestAnimationFrame(loop);
+        return;
+      }
+      const rawDt = Math.min(0.018, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
       const dt = rawDt * timeScale;
       if (dt > 0) {
